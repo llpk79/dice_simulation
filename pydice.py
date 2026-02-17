@@ -41,11 +41,10 @@ class DicePhysics:
 
         # Setup collision handlers.
         # Die on die collisions.
-        self.handle = self.space.add_collision_handler(1, 1)
-        self.handle.begin = self.touch_block
+        self.space.on_collision(1, 1, begin=self.touch_block)
+	
         # Die on wall collisions.
-        self.handle1 = self.space.add_collision_handler(1, 2)
-        self.handle1.begin = self.touch_wall
+        self.space.on_collision(1, 2, begin=self.touch_wall)
 
     # Make some dice models.
     def make_box(self):
@@ -101,6 +100,6 @@ class DicePhysics:
                 plt.plot(box.position.int_tuple[1], box.position.int_tuple[0], colors[i])
 
         # Clear the space.
-        self.space.remove(self.space.shapes)
+        self.space.remove(*self.space.shapes)
         plt.show()
         return dice
